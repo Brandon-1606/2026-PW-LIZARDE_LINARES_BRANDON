@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Demo de sesiones</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header>
+    <h1>Demo de sesiones · CECyT 9</h1>
+    <p>Abre <strong>F12</strong> y ten a la mano las pestañas <strong>Network</strong> (Red) y <strong>Application</strong> (Aplicación → Cookies).</p>
+  </header>
+
+  <main>
+    <section class="tarjeta" id="tarjeta-estado">
+      <h2>1 · ¿Quién soy para el servidor?</h2>
+      <p id="estado" class="estado sin-sesion">Sin sesión</p>
+      <p class="detalle">Lo que el JavaScript de esta página puede leer con <code>document.cookie</code>:</p>
+      <pre id="cookie-js">(vacío)</pre>
+      <button id="btn-refrescar" type="button">Volver a preguntar</button>
+    </section>
+
+    <section class="tarjeta">
+      <h2>2 · Iniciar sesión</h2>
+      <form id="form-login">
+        <label>Usuario
+          <select id="usuario">
+            <option value="ana">ana (alumno)</option>
+            <option value="luis">luis (alumno)</option>
+            <option value="admin">admin (administrador)</option>
+          </select>
+        </label>
+        <label>Contraseña
+          <input id="contrasena" type="password" value="ana12345" autocomplete="off">
+        </label>
+        <button type="submit">Entrar</button>
+      </form>
+      <p class="detalle">Los usuarios están en la tabla <code>usuarios</code> de MySQL. Contraseñas: <code>ana12345</code>, <code>luis12345</code> y <code>admin12345</code>.</p>
+    </section>
+
+    <section class="tarjeta">
+      <h2>3 · Pedirle cosas al servidor</h2>
+      <div class="botones">
+        <button type="button" data-metodo="POST" data-url="/api/visita">POST /api/visita</button>
+        <button type="button" data-metodo="GET" data-url="/api/perfil">GET /api/perfil</button>
+        <button type="button" data-metodo="GET" data-url="/api/admin/reporte">GET /api/admin/reporte</button>
+        <button type="button" data-metodo="POST" data-url="/api/logout" class="peligro">POST /api/logout</button>
+      </div>
+      <ol id="bitacora" class="bitacora" reversed></ol>
+    </section>
+
+    <section class="tarjeta">
+      <h2>4 · Lo que guarda el servidor</h2>
+      <p id="donde" class="estado-almacen">…</p>
+      <p class="detalle">Solo para la clase: un servidor real nunca muestra esto.</p>
+      <table>
+        <thead><tr><th>Sesión</th><th>Usuario</th><th>Visitas</th><th>Vence</th></tr></thead>
+        <tbody id="tabla-sesiones"><tr><td colspan="4">(sin sesiones)</td></tr></tbody>
+      </table>
+      <button id="btn-sesiones" type="button">Actualizar tabla</button>
+    </section>
+
+    <section class="tarjeta">
+      <h2>5 · Configuración actual (<code>config.js</code>)</h2>
+      <pre id="config">…</pre>
+    </section>
+
+    <section class="tarjeta">
+      <h2>6 · Sesión con JWT</h2>
+      <form id="form-jwt-login">
+        <label>Usuario
+          <select id="jwt-usuario">
+            <option value="ana">ana (alumno)</option>
+            <option value="luis">luis (alumno)</option>
+            <option value="admin">admin (administrador)</option>
+          </select>
+        </label>
+        <label>Contraseña
+          <input id="jwt-contrasena" type="password" value="ana12345" autocomplete="off">
+        </label>
+        <button type="submit">Entrar con JWT</button>
+      </form>
+      <p class="detalle">El JWT se conserva en memoria en esta página; no se muestra ni se guarda en una cookie.</p>
+      <p id="jwt-estado" class="estado sin-sesion">Sin sesión JWT</p>
+      <div class="botones">
+        <button type="button" data-jwt-url="/api/jwt/perfil">Consultar perfil JWT</button>
+        <button type="button" data-jwt-url="/api/jwt/admin/reporte">Reporte JWT (admin)</button>
+        <button id="btn-jwt-logout" type="button" class="peligro">Cerrar sesión JWT</button>
+      </div>
+      <pre id="jwt-sesion">(sin sesión JWT)</pre>
+    </section>
+
+    <section class="tarjeta">
+      <h2>7 · Tokens JWT revocados</h2>
+      <p class="detalle">Se muestran el identificador parcial, el usuario y el vencimiento. El JWT completo nunca se almacena en la tabla.</p>
+      <table>
+        <thead><tr><th>Identificador (jti)</th><th>Usuario</th><th>Expira</th></tr></thead>
+        <tbody id="tabla-tokens-revocados"><tr><td colspan="3">(sin tokens revocados)</td></tr></tbody>
+      </table>
+      <button id="btn-tokens-revocados" type="button">Actualizar tokens revocados</button>
+    </section>
+  </main>
+
+  <script src="demo.js"></script>
+</body>
+</html>
